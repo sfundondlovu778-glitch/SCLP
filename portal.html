@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Member Terminal — SCLP v3.04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="logo">SCLP <span>// smart capital leverage protocol</span></a>
+    <div class="nav-links">
+      <a href="index.html#stack">The Stack</a>
+      <a href="index.html#modes">Dual Mode</a>
+      <a href="index.html#risk">Risk Engine</a>
+    </div>
+    <div class="nav-cta">
+      <a href="index.html#waitlist" class="btn btn-primary">Join Waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ LOGIN MOCK ============ -->
+<div class="portal-shell" id="login-shell">
+  <div class="login-card">
+    <div class="logo">SCLP <span>// member terminal</span></div>
+    <div class="login-sub">Sign in to view your live terminal</div>
+    <form id="login-form">
+      <div class="field">
+        <label for="l-email">Email address</label>
+        <input type="email" id="l-email" placeholder="you@domain.com" required>
+      </div>
+      <div class="field">
+        <label for="l-pass">Password</label>
+        <input type="password" id="l-pass" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Access Terminal</button>
+    </form>
+    <div class="demo-hint">This is a preview build — any credentials will open the demo terminal below.</div>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD MOCK ============ -->
+<div class="dashboard" id="dashboard">
+  <div class="wrap">
+    <div class="dash-head">
+      <h1>Live Terminal</h1>
+      <a href="#" id="logout" class="btn btn-ghost">Log out</a>
+    </div>
+
+    <div class="demo-banner">
+      ⚠ DEMO PREVIEW — all figures below are illustrative sample data for layout purposes and do not represent real trading results.
+    </div>
+
+    <div class="big-stat">
+      <div><span class="v tag-green" id="d-pnl">+184.20</span><span class="l">Open P&amp;L</span></div>
+      <div><span class="v" id="d-winrate">58.5%</span><span class="l">Win Rate</span></div>
+      <div><span class="v tag-gold" id="d-pf">1.74</span><span class="l">Profit Factor</span></div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="panel-card">
+        <h3>Trade Mode &amp; Confirmation Stack</h3>
+        <div class="stat-row"><span class="term-label">Mode</span><span id="d-mode" class="tag-red">⚡ AGGRESSIVE</span></div>
+        <div class="stat-row"><span class="term-label">EMA 13/34</span><span class="ok" id="d-ema">FAST ABOVE ▲</span></div>
+        <div class="stat-row"><span class="term-label">Cross</span><span id="d-cross">▲ BULL (2 bars)</span></div>
+        <div class="stat-row"><span class="term-label">RSI 14</span><span class="ok">✔ 58.4</span></div>
+        <div class="stat-row"><span class="term-label">Stochastic 14,3,3</span><span class="ok">✔ 61.2</span></div>
+        <div class="stat-row"><span class="term-label">M15 Trend Lock</span><span class="ok">✔ ALIGNED</span></div>
+        <div class="stat-row"><span class="term-label">Direction Lock</span><span class="ok">🔒 LOCKED LONG</span></div>
+        <div class="stat-row"><span class="term-label">Session</span><span class="ok">✔ NEW YORK OPEN</span></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Risk &amp; Positions</h3>
+        <div class="stat-row"><span class="term-label">ATR(14) SL</span><span>340 pts</span></div>
+        <div class="stat-row"><span class="term-label">TP1 / TP2 / Runner</span><span class="tag-gold">2R · 4R · 🏃</span></div>
+        <div class="stat-row"><span class="term-label">Open Positions</span><span>3</span></div>
+        <div class="stat-row"><span class="term-label">TP1 ✅ / TP2 ✅</span><span>1 / 1</span></div>
+        <div class="stat-row"><span class="term-label">Recovery Mode</span><span class="ok">OFF</span></div>
+        <div class="stat-row"><span class="term-label">Max Drawdown</span><span>312.40</span></div>
+        <div class="stat-row"><span class="term-label">Total Trades</span><span>142</span></div>
+        <div class="stat-row"><span class="term-label">Agg / Con Split</span><span>61/98 · 23/44</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Login mock: any credentials reveal the dashboard preview.
+  const loginShell = document.getElementById('login-shell');
+  const dashboard = document.getElementById('dashboard');
+  const loginForm = document.getElementById('login-form');
+  const logout = document.getElementById('logout');
+
+  loginForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    loginShell.style.display = 'none';
+    dashboard.style.display = 'block';
+    window.scrollTo({ top: 0 });
+  });
+
+  logout.addEventListener('click', function (e) {
+    e.preventDefault();
+    dashboard.style.display = 'none';
+    loginShell.style.display = 'flex';
+  });
+
+  // Gentle live-tick on the dashboard so it doesn't feel static once opened.
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+  setInterval(function () {
+    if (dashboard.style.display !== 'block') return;
+    const pnl = rand(-40, 260);
+    const pnlEl = document.getElementById('d-pnl');
+    pnlEl.textContent = (pnl >= 0 ? '+' : '') + pnl.toFixed(2);
+    pnlEl.className = 'v ' + (pnl >= 0 ? 'tag-green' : 'tag-red');
+  }, 3000);
+</script>
+
+</body>
+</html>

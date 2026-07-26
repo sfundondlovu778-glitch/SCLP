@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCLP v3.04 — Smart Capital Leverage Protocol</title>
+<meta name="description" content="A five-condition confirmation engine for XAUUSD, US30, US100 and GER40. Built for MetaTrader 5. No hesitation, no discretion, no missed exits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="#" class="logo">SCLP <span>// smart capital leverage protocol</span></a>
+    <div class="nav-links">
+      <a href="#stack">The Stack</a>
+      <a href="#modes">Dual Mode</a>
+      <a href="#risk">Risk Engine</a>
+      <a href="#terminal">Terminal</a>
+    </div>
+    <div class="nav-cta">
+      <a href="portal.html" class="btn btn-ghost">Member Portal</a>
+      <a href="#waitlist" class="btn btn-primary">Join Waitlist</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">XAUUSD · US30 · US100 · GER40 — M5 EXECUTION</div>
+      <h1>FOUR&nbsp;CONFIRMATIONS<br>AGREE.<br><em>THEN&nbsp;IT&nbsp;FIRES.</em></h1>
+      <p class="lede">SCLP v3.04 doesn't guess. It waits for EMA momentum, RSI, Stochastics and the M15 trend to line up in the same direction — then executes, manages, and exits without you touching the chart.</p>
+      <div class="hero-ctas">
+        <a href="#waitlist" class="btn btn-primary">Join the Waitlist</a>
+        <a href="portal.html" class="btn btn-ghost">Preview the Terminal →</a>
+      </div>
+      <div class="hero-specs">
+        <div><b>5</b> confirmation layers</div>
+        <div><b>2</b> trade-mode intelligence</div>
+        <div><b>4</b> tiered exits per signal</div>
+        <div><b>M5 / M15</b> execution stack</div>
+      </div>
+    </div>
+
+    <div class="terminal" id="hero-terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dots"><i></i><i></i><i></i></div>
+        <span class="live-dot">LIVE — XAUUSD</span>
+      </div>
+      <div class="terminal-body">
+        <div class="term-section-title">Trade Mode</div>
+        <div class="term-row">
+          <span class="term-label">Mode</span>
+          <span class="term-value tag-red" id="t-mode">⚡ AGGRESSIVE</span>
+        </div>
+        <div class="term-row">
+          <span class="term-label">Reason</span>
+          <span class="term-value tag-gray mono" style="font-size:11px" id="t-reason">M15: 118pts · EMAsep: 61</span>
+        </div>
+
+        <div class="term-section-title">Crossover</div>
+        <div class="term-row">
+          <span class="term-label">EMA 13/34</span>
+          <span class="term-value ok" id="t-ema">FAST ABOVE ▲</span>
+        </div>
+        <div class="term-row">
+          <span class="term-label">Cross</span>
+          <span class="term-value" id="t-cross">▲ BULL (2 bars)</span>
+        </div>
+
+        <div class="term-section-title">Confirmations</div>
+        <div class="confirm-grid">
+          <div class="confirm-chip"><small>RSI 14</small><span class="ok" id="c1">✔ 58.4</span></div>
+          <div class="confirm-chip"><small>STOCH</small><span class="ok" id="c2">✔ 61.2</span></div>
+          <div class="confirm-chip"><small>M15</small><span class="ok" id="c3">✔ ALIGNED</span></div>
+        </div>
+
+        <div class="term-section-title">Risk Parameters</div>
+        <div class="term-row">
+          <span class="term-label">ATR(14) SL</span>
+          <span class="term-value" id="t-sl">340 pts (1.2x ATR)</span>
+        </div>
+        <div class="term-row">
+          <span class="term-label">TP1 / TP2 / Runner</span>
+          <span class="term-value tag-gold" id="t-tp">2R (40%) · 4R (30%) · 🏃 (30%)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ CONFIRMATION STACK ============ -->
+<section class="stack" id="stack">
+  <div class="wrap">
+    <div class="eyebrow">Entry Logic</div>
+    <h2>Nothing fires<br>until the stack clears.</h2>
+    <p class="section-lede">Every signal has to survive five independent filters in sequence. Skip one, and the trade never happens — that's the entire point.</p>
+
+    <div class="stack-list">
+      <div class="stack-item">
+        <div class="stack-index">01 / 05</div>
+        <div>
+          <h3>EMA Crossover</h3>
+          <span class="stack-meta">EMA 13 × EMA 34 — M5</span>
+        </div>
+        <p>The fast line has to cross the slow line on the execution timeframe. Buy on a cross above, sell on a cross below — the trigger that starts the sequence.</p>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-index">02 / 05</div>
+        <div>
+          <h3>RSI Filter</h3>
+          <span class="stack-meta">14-period · &gt;55 buy / &lt;45 sell</span>
+        </div>
+        <p>Momentum has to actually support the direction of the cross. A crossover without momentum behind it gets rejected here.</p>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-index">03 / 05</div>
+        <div>
+          <h3>Stochastic Confirmation</h3>
+          <span class="stack-meta">14, 3, 3 — %K vs %D</span>
+        </div>
+        <p>Main line has to be on the right side of 55/45, with %K positioned correctly against %D. A second, independent read on momentum.</p>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-index">04 / 05</div>
+        <div>
+          <h3>M15 Trend Lock</h3>
+          <span class="stack-meta">EMA 34 — 3 consecutive higher/lower reads</span>
+        </div>
+        <p>Price has to sit on the correct side of the higher-timeframe EMA, with that EMA actually sloping in your favor — not flat, not fighting you.</p>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-index">05 / 05</div>
+        <div>
+          <h3>Session Window</h3>
+          <span class="stack-meta">London 09:00–17:00 · New York 14:30–22:00</span>
+        </div>
+        <p>Outside London and New York hours, the engine simply doesn't look. No signal, however clean, gets traded on dead liquidity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DUAL MODE ============ -->
+<section class="modes" id="modes">
+  <div class="wrap">
+    <div class="eyebrow">Adaptive Engine</div>
+    <h2>It reads the regime.<br>Then it changes shape.</h2>
+    <p class="section-lede">SCLP auto-detects trend strength and volatility expansion every signal, and switches its entire risk profile before it places a single order.</p>
+
+    <div class="mode-grid">
+      <div class="mode-card aggressive">
+        <span class="mode-tag">⚡ Aggressive — Strong Trend</span>
+        <h3>Tight stop.<br>Wide targets.</h3>
+        <ul>
+          <li>Trigger<b>M15 &gt;100pts · EMA sep &gt;50 · RSI 15+ off 50</b></li>
+          <li>TP1<b>2R — 40% closed</b></li>
+          <li>TP2<b>4R — 30% closed</b></li>
+          <li>Runner<b>6R target, trail from 3R</b></li>
+          <li>Breakeven<b>at 1R</b></li>
+        </ul>
+      </div>
+      <div class="mode-card conservative">
+        <span class="mode-tag">🛡 Conservative — Default</span>
+        <h3>Wider stop.<br>Earlier exits.</h3>
+        <ul>
+          <li>Trigger<b>Weak trend or choppy range</b></li>
+          <li>TP1<b>1R — 50% closed</b></li>
+          <li>TP2<b>2R — 25% closed</b></li>
+          <li>Runner<b>3R target, trail from 2R</b></li>
+          <li>Breakeven<b>at 0.7R</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RISK ENGINE ============ -->
+<section class="risk" id="risk">
+  <div class="wrap">
+    <div class="eyebrow">Risk Discipline</div>
+    <h2>The parts that keep<br>a bad week from becoming a bad quarter.</h2>
+    <p class="section-lede">The engine isn't just about getting in — it's what keeps position sizing, exposure, and losing streaks inside defined limits automatically.</p>
+
+    <div class="risk-grid">
+      <div class="risk-card">
+        <div class="n mono">RISK / 01</div>
+        <h4>ATR-Clamped Stops</h4>
+        <p>SL = ATR(14) × 1.5, clamped between 200–600 points on Gold and 100–300 on indices — never wildly wide, never dangerously tight.</p>
+      </div>
+      <div class="risk-card">
+        <div class="n mono">RISK / 02</div>
+        <h4>One Direction Only</h4>
+        <p>Longs and shorts never run at the same time. The direction lock keeps exposure clean until every position from the current signal is closed.</p>
+      </div>
+      <div class="risk-card">
+        <div class="n mono">RISK / 03</div>
+        <h4>Recovery Mode</h4>
+        <p>Two consecutive losses automatically cuts risk-per-signal by 50%, until a win resets the counter. No revenge sizing.</p>
+      </div>
+      <div class="risk-card">
+        <div class="n mono">RISK / 04</div>
+        <h4>Spread Filter</h4>
+        <p>Signals are rejected outright above 50 points spread on Gold, 30 on indices — protecting entries from thin, unstable pricing.</p>
+      </div>
+      <div class="risk-card">
+        <div class="n mono">RISK / 05</div>
+        <h4>Session Auto-Close</h4>
+        <p>Every open position is flattened five minutes before its session ends. Nothing carries risk into a session it wasn't built for.</p>
+      </div>
+      <div class="risk-card">
+        <div class="n mono">RISK / 06</div>
+        <h4>Tiered Exits</h4>
+        <p>Four entries per signal split across two take-profit tiers and a trailing runner — profit gets banked in stages, not all-or-nothing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TERMINAL TEASER ============ -->
+<section class="teaser" id="terminal">
+  <div class="wrap teaser-grid">
+    <div class="teaser-copy">
+      <div class="eyebrow">Member Terminal</div>
+      <h2>Every number<br>on your chart, live.</h2>
+      <p class="section-lede" style="margin-bottom:0;">Mode, crossover state, confirmation status, open positions, P&amp;L, win rate, profit factor — the same read-out the EA draws on your own chart, mirrored in your Member Portal.</p>
+      <a href="portal.html" class="btn btn-primary">Preview the Member Terminal →</a>
+    </div>
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="terminal-dots"><i></i><i></i><i></i></div>
+        <span class="live-dot">LIVE — PORTAL PREVIEW</span>
+      </div>
+      <div class="terminal-body">
+        <div class="term-section-title">Positions</div>
+        <div class="term-row"><span class="term-label">Open</span><span class="term-value">3</span></div>
+        <div class="term-row"><span class="term-label">TP1 ✅ / TP2 ✅ / 🏃</span><span class="term-value">1 / 1 / 1</span></div>
+        <div class="term-row"><span class="term-label">P&amp;L</span><span class="term-value ok">+184.20</span></div>
+        <div class="term-section-title">Performance</div>
+        <div class="term-row"><span class="term-label">Trades / Win Rate</span><span class="term-value">142 / 58.5%</span></div>
+        <div class="term-row"><span class="term-label">Profit Factor / DD</span><span class="term-value">1.74 / 312.40</span></div>
+        <div class="term-row"><span class="term-label">Recovery</span><span class="term-value ok">OFF</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAITLIST ============ -->
+<section class="waitlist" id="waitlist">
+  <div class="wrap">
+    <div class="eyebrow" style="justify-content:center;">Access</div>
+    <h2>Get the access link<br>before launch.</h2>
+    <p class="section-lede">SCLP v3.04 isn't publicly listed yet. Join the waitlist and you'll get onboarding instructions the moment a seat opens up.</p>
+
+    <div class="form-panel">
+      <form id="waitlist-form">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" required placeholder="Jane Trader">
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" required placeholder="you@domain.com">
+        </div>
+        <div class="field">
+          <label for="platform">Platform</label>
+          <select id="platform">
+            <option>MetaTrader 5</option>
+            <option>MetaTrader 4</option>
+            <option>Other / Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="exp">Trading experience</label>
+          <select id="exp">
+            <option>Under 1 year</option>
+            <option>1–3 years</option>
+            <option>3+ years</option>
+            <option>Professional / Funded</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Join the Waitlist</button>
+        <div class="form-note">No payment required. We'll email your access window directly.</div>
+      </form>
+
+      <div class="success-state" id="success-state">
+        <div class="tick">✓</div>
+        <h3>You're on the list.</h3>
+        <p>Check your inbox for confirmation — access instructions go out in order of signup as seats open.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <a href="#" class="logo">SCLP <span>// smart capital leverage protocol</span></a>
+      <div class="footer-links">
+        <a href="#stack">The Stack</a>
+        <a href="#modes">Dual Mode</a>
+        <a href="#risk">Risk Engine</a>
+        <a href="portal.html">Member Portal</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      <b>Risk disclosure:</b> Trading foreign exchange, commodities, and indices on margin carries a high level of risk and may not be suitable for all investors. Past performance — including any figures, statistics, or terminal read-outs shown on this site — is illustrative and does not guarantee future results. You should be aware of all the risks associated with leveraged trading and seek independent financial advice if necessary. SCLP v3.04 is a trade-execution and management tool, not a signal service or investment advisor, and does not guarantee profit.
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
